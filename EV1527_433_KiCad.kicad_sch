@@ -1,0 +1,153 @@
+\
+EESchema Schematic File Version 4
+LIBS:power
+LIBS:device
+LIBS:transistor
+LIBS:conn
+LIBS:analog_switch
+LIBS:kicad_symbols
+LIBS:capacitor
+LIBS:resistor
+LIBS:Crystal
+LIBS:regul
+LIBS:microchip
+LIBS:linear
+LIBS:microchip_mcu
+EELAYER 30 0
+EELAYER END
+$Descr A4 11693 8268
+encoding utf-8
+Sheet 1 1
+Title "EV1527 433MHz Transmitter - KiCad (generated)"
+Date "Generated"
+Rev  "1"
+Comp "Assistant"
+Comment1 ""
+Comment2 ""
+Comment3 ""
+Comment4 ""
+$EndDescr
+$EndSheet
+
+# Power flags and VCC
+$Comp
+L power:+3.3V P1
+U 1 1 5E3A6A6C
+P 1500 200
+F 0 "3V3" H 1500 150 60  0000 C CNN
+F 1 "3.3V" H 1500 180 60  0000 C CNN
+	1    1500 200
+$EndComp
+
+# EV1527 symbol as generic device (box with pins)
+$Comp
+L device:U? U
+U 1 1 5E3A6B4C
+P 400 400
+F 0 "U1" H 400 360 50  0000 L CNN
+F 1 "EV1527" H 400 420 50  0000 L CNN
+	1    400 400
+$EndComp
+
+# R1 10k from VCC to EV1527 VCC
+$Comp
+L device:R R
+U 1 1 5E3A6C2D
+P 300 260
+F 0 "R1" H 300 240 60  0000 L CNN
+F 1 "10k" H 300 280 60  0000 L CNN
+	1    300 260
+$EndComp
+
+# C5 100nF bypass
+$Comp
+L capacitor:C C
+U 1 1 5E3A6D5E
+P 420 520
+F 0 "C5" H 420 500 60  0000 L CNN
+F 1 "100nF" H 420 540 60  0000 L CNN
+	1    420 520
+$EndComp
+
+# R2 2.2k DATA to Base
+$Comp
+L device:R R
+U 1 1 5E3A6E7F
+P 800 420
+F 0 "R2" H 800 400 60  0000 L CNN
+F 1 "2.2k" H 800 440 60  0000 L CNN
+	1    800 420
+$EndComp
+
+# C2 2.7pF series to base
+$Comp
+L capacitor:C C
+U 1 1 5E3A7011
+P 940 420
+F 0 "C2" H 940 400 60  0000 L CNN
+F 1 "2.7pF" H 940 440 60  0000 L CNN
+	1    940 420
+$EndComp
+
+# Q1 2SC3356 (NPN) - use generic transistor symbol
+$Comp
+L transistor:NPN Q_NPN
+U 1 1 5E3A7122
+P 1100 420
+F 0 "Q1" H 1100 400 60  0000 L CNN
+F 1 "2SC3356" H 1100 440 60  0000 L CNN
+	1    1100 420
+$EndComp
+
+# R3 100k base to GND
+$Comp
+L device:R R
+U 1 1 5E3A7233
+P 1000 520
+F 0 "R3" H 1000 500 60  0000 L CNN
+F 1 "100k" H 1000 540 60  0000 L CNN
+	1    1000 520
+$EndComp
+
+# Crystal X1 433.92MHz
+$Comp
+L Crystal:Crystal Y1
+U 1 1 5E3A7344
+P 1250 320
+F 0 "X1" H 1250 300 60  0000 L CNN
+F 1 "433.92MHz" H 1250 340 60  0000 L CNN
+	1    1250 320
+$EndComp
+
+# L2 and C3 matching network
+$Comp
+L device:L L
+U 1 1 5E3A7455
+P 1400 320
+F 0 "L2" H 1400 300 60  0000 L CNN
+F 1 "10-33nH" H 1400 340 60  0000 L CNN
+	1    1400 320
+$EndComp
+
+$Comp
+L capacitor:C C
+U 1 1 5E3A7566
+P 1500 360
+F 0 "C3" H 1500 340 60  0000 L CNN
+F 1 "10-22pF" H 1500 380 60  0000 L CNN
+	1    1500 360
+$EndComp
+
+# Net labels (textual connections)
+$Text GLabel 320 360 0    60   ~ 0
+VCC
+$EndText
+$Text GLabel 320 520 0    60   ~ 0
+GND
+$EndText
+
+$Text Notes 200 720 0    60   ~ 0
+"Generated KiCad schematic: EV1527 + 2SC3356 + X1 + matching network. Use as starting point."
+$EndText
+
+$EndSCHEMATC
